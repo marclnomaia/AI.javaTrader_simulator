@@ -11,7 +11,7 @@ import java.time.*;
  */
 public class App {
 
-    // === Tunables ===
+
     static int SHORT = 20;   // short SMA window
     static int MED   = 50;   // medium SMA (not used in actions yet but computed for display/expansion)
     static int LONG  = 200;  // long SMA window
@@ -77,7 +77,7 @@ public class App {
                     st.postSellLow = px;
                 }
                 // notify at +2% from the low (once)
-                if (!st.notified2pct && st.postSellLow != null && px >= st.postSellLow * (1.0 + NOTIFY_REBOUND)) {
+                if (!st.notified2pct && px >= st.postSellLow * (1.0 + NOTIFY_REBOUND)) {
                     notifyMsg(d, px, "REBOUND +2% alert (consider re-entry soon)");
                     st.notified2pct = true;
                 }
